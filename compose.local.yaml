@@ -1,0 +1,18 @@
+# Local test only. This file is never sent to the NAS: it uses build: and
+# ports:, both of which the NAS rule check refuses.
+#
+#   docker compose -f compose.local.yaml up --build
+#   curl http://127.0.0.1:8000/
+
+services:
+  teamapp-hello:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    # Same platform as the NAS, so a local pass means the NAS can run it.
+    platform: linux/amd64
+    container_name: teamapp-hello-local
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 128m
